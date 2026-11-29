@@ -36,6 +36,10 @@
 - Never use em-dashes (-). Use standard dashes (-).
 - Explain topics and code using ASD-STE100 (Simplified Technical English).
   Keep sentences short, use active voice, and avoid filler words.
+- Write shell commands for me in fish syntax, in `fish` code blocks. For
+  example, use `set -gx VAR value`, not `export VAR=value`. Use another
+  shell only when a file requires it, such as a script with a `#!/bin/sh`
+  shebang.
 
 ## Engineering decisions
 
