@@ -1,9 +1,9 @@
 {
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.8.0",
   "theme": "light",
   "tuiMode": "fullscreen",
-  "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.1-sol",
+  "defaultProvider": "claude-code",
+  "defaultModel": "claude-sonnet-5-5",
   "defaultThinkingLevel": "medium",
   "packages": [
     "npm:@upstash/context7-pi",
