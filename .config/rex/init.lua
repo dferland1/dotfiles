@@ -5,6 +5,7 @@ rex.bind("cmd+shift+l", "pane.focus", { direction = "right" })
 rex.unbind("alt+cmd+m")
 rex.bind("cmd+shift+m", "pane.minimize_floating")
 rex.bind("cmd+shift+o", "pane.minimize_all_floating")
+rex.bind("cmd+shift+y", "pane.copy_mode.enter")
 rex.bind("cmd+d", "pane.split", { direction = "right" })
 rex.bind("cmd+s", "pane.split", { direction = "down" })
 
