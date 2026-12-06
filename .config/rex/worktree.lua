@@ -27,9 +27,12 @@ function worktree.open_prompt(ctx, operation, branch)
             flavor = "com.superlogical.terminal.shell",
             label = operation == "create" and "New worktree" or "Clean up worktree",
             options = {
-                cwd = config_home,
+                -- The block runs on the session host, so resolve paths there, not with this machine's config_home.
                 -- Keep checkout and Tilt commands outside the action's 30-second limit.
-                command = { "fish", config_home .. "/rex/worktree-prompt.fish", payload },
+                command = {
+                    "sh", "-c", 'exec fish "${XDG_CONFIG_HOME:-$HOME/.config}/rex/worktree-prompt.fish" "$1"',
+                    "sh", payload,
+                },
                 exit = { on_completion = false },
             },
         }),
