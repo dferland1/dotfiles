@@ -29,7 +29,9 @@ else
     or cancel
 end
 
-set -l config_home (printf '%s' "$payload" | jq -r '.config_home')
+# This script and its rex do calls run on the session host, so use its config path, not the client's.
+set -l config_home $HOME/.config
+set -q XDG_CONFIG_HOME; and set config_home $XDG_CONFIG_HOME
 set -l cwd (printf '%s' "$payload" | jq -r '.cwd')
 set -l scripts (path resolve (status dirname)/../fish/scripts)
 
