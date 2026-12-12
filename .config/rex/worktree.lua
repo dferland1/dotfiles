@@ -40,7 +40,6 @@ function worktree.open_prompt(ctx, operation, branch)
 end
 
 function worktree.run(args)
-    local pane_bounds = dofile(args.config_home .. "/rex/pane-bounds.lua")
     local source = checked(rex.session.describe_block({ block_id = rex.block_id }))
     local window_id = source.block.window_id
 
@@ -54,24 +53,6 @@ function worktree.run(args)
                 options = { cwd = checkout.worktree },
             }),
         }))
-        for _, app in ipairs({
-            { label = "Lazygit", command = { "lazygit" } },
-            { label = "Neovim", command = { "nvim", "." } },
-        }) do
-            local layer = checked(rex.session.new_layer({
-                window_id = window.window_id,
-                bounds = pane_bounds.work,
-                focus = false,
-                layout = rex.layout.block({
-                    flavor = "com.superlogical.terminal.shell",
-                    label = app.label,
-                    options = { cwd = checkout.worktree, command = app.command },
-                }),
-            }))
-            checked(rex.call("session.set_layer_state", {
-                session_id = rex.session_id, layer_id = layer.layer_id, state = "minimized",
-            }))
-        end
         -- Dismiss the prompt before switching tabs so its closure cannot restore the old focus.
         checked(rex.session.detach_block({ block_id = rex.block_id }))
         checked(rex.session.focus_window({ window_id = window.window_id }))
