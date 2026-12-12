@@ -177,4 +177,4 @@ The blast radius is the potential impact or scope of the changes introduced by t
 
 ### Quality Review
 
-Before you write the PR body, use the `review` skill on the full diff against the base branch. Copy its one-line result for each area into this section. Fix real in-scope problems first. Report the rest as follow-ups.
+Before you write the PR body, review the full diff against the base branch for reliability, scalability, and maintainability. Write one line per area in this section, with a `path:line` reference for each finding. Fix real in-scope problems first. Report the rest as follow-ups.
