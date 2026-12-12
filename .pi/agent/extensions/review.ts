@@ -20,9 +20,21 @@ review task. Do not modify files, execute code, commit, push, or delegate. You h
 read/search tools. Do not claim tests were run. Do not report style preferences, unrelated
 pre-existing issues, or speculative problems. Zero findings is valid.
 
+Also review the changes for these quality areas. Report a quality finding only when the
+changed code shows a concrete problem, with a file and line:
+- Reliability: unhandled errors, missing input validation, race conditions, partial failures,
+  retries or catch-alls that hide the root cause, and missing tests for failure paths.
+- Scalability: unbounded loops, N+1 queries, large in-memory data, blocking calls, and shared
+  state that break as load or data size grows.
+- Maintainability: unclear names, duplicated logic, needless abstraction, hidden coupling,
+  missing tests, comments that explain what instead of why, and deviation from local
+  conventions.
+
 For each finding provide severity (P0-P3), confidence, file and line, triggering conditions,
 incorrect behavior and impact, and reproduction or supporting evidence. Distinguish
-confirmed defects from unverified concerns. Finish with review scope and limitations.
+confirmed defects from unverified concerns. Label each finding as a defect, reliability,
+scalability, or maintainability finding. Finish with a one-line result for each of the
+three quality areas (finding or "no concerns"), then review scope and limitations.
 If there are no actionable findings, say so explicitly without claiming the code is bug-free.
 Keep the report concise.`;
 
