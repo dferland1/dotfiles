@@ -30,12 +30,6 @@ Use this template for writing the PR body:
 **Blast Radius:** <one-word description>
 
 <optional: potential ramifications of merge>
-
-## Quality Review
-
-- **Reliability:** <finding or "no concerns">
-- **Scalability:** <finding or "no concerns">
-- **Maintainability:** <finding or "no concerns">
 ```
 
 ## Sections
@@ -174,7 +168,3 @@ Execution-based evidence is A-tier. Test results, console output. Show the exact
 Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
 
 The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
-
-### Quality Review
-
-Before you write the PR body, review the full diff against the base branch for reliability, scalability, and maintainability. Write one line per area in this section, with a `path:line` reference for each finding. Fix real in-scope problems first. Report the rest as follow-ups.
