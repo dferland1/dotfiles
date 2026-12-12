@@ -7,7 +7,7 @@ function setup(options: { pauseAt?: number; forge?: "github" | "gitlab"; failAt?
 	const hooks = new Map<string, (event: unknown, ctx: any) => void | Promise<void>>();
 	const calls: { command: string; args: string[]; signal: AbortSignal }[] = [];
 	const statuses: (string | undefined)[] = [];
-	const outputs = ["feature", "origin", `git@${options.forge ?? "github"}.com:owner/repo.git`, "42"];
+	const outputs = ["feature", "origin", `git@${options.forge ?? "github"}.com:owner/repo.git`, "42 OPEN false"];
 	let release!: () => void;
 	let paused!: () => void;
 	const waiting = new Promise<void>((resolve) => { paused = resolve; });

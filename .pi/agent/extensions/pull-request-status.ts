@@ -11,6 +11,22 @@ type Repository = {
 
 const STATUS_ID = "pull-request";
 
+type RequestState = "open" | "draft" | "merged" | "closed";
+type Request = { number: string; state: RequestState };
+
+const MERGED_COLOR = "\u001b[38;2;130;80;223m";
+const DEFAULT_FG = "\u001b[39m";
+
+function parseRequest(output: string): Request | undefined {
+	const [number, rawState, draft] = output.trim().split(/\s+/);
+	if (!number || !/^\d+$/.test(number)) return undefined;
+	const state = rawState?.toLowerCase();
+	if (state === "merged") return { number, state: "merged" };
+	if (state === "closed" || state === "locked") return { number, state: "closed" };
+	if (state === "open" || state === "opened") return { number, state: draft === "true" ? "draft" : "open" };
+	return undefined;
+}
+
 function parseRepository(remoteUrl: string, branch: string): Repository | undefined {
 	const match = remoteUrl.match(/^(?:https?:\/\/|ssh:\/\/git@|git@)([^/:]+)[/:](.+?)(?:\.git)?$/);
 	if (!match) return undefined;
@@ -62,12 +78,12 @@ async function getRepository(
 	return parseRepository(urlResult.stdout.trim(), branch);
 }
 
-async function getRequestNumber(
+async function getRequest(
 	pi: ExtensionAPI,
 	cwd: string,
 	repository: Repository,
 	signal: AbortSignal,
-): Promise<string | undefined> {
+): Promise<Request | undefined> {
 	const result =
 		repository.forge === "github"
 			? await pi.exec(
@@ -79,9 +95,9 @@ async function getRequestNumber(
 						"--repo",
 						repository.reference,
 						"--json",
-						"number",
+						"number,state,isDraft",
 						"--jq",
-						".number",
+						'"\\(.number) \\(.state) \\(.isDraft)"',
 					],
 					{ cwd, signal, timeout: 10_000 },
 				)
@@ -96,15 +112,14 @@ async function getRequestNumber(
 						"--output",
 						"json",
 						"--jq",
-						".iid",
+						'"\\(.iid) \\(.state) \\(.draft)"',
 					],
 					{ cwd, signal, timeout: 10_000 },
 				);
 
 	if (result.code !== 0) return undefined;
 
-	const number = result.stdout.trim();
-	return /^\d+$/.test(number) ? number : undefined;
+	return parseRequest(result.stdout);
 }
 
 export default function (pi: ExtensionAPI): void {
@@ -116,18 +131,27 @@ export default function (pi: ExtensionAPI): void {
 		const { signal } = refreshController;
 		const repository = await getRepository(pi, ctx.cwd, signal);
 		if (signal.aborted) return;
-		const number = repository ? await getRequestNumber(pi, ctx.cwd, repository, signal) : undefined;
+		const request = repository ? await getRequest(pi, ctx.cwd, repository, signal) : undefined;
 		if (signal.aborted) return;
 
-		if (!repository || !number) {
+		if (!repository || !request) {
 			ctx.ui.setStatus(STATUS_ID, undefined);
 			return;
 		}
 
+		const { number, state } = request;
 		const label = repository.forge === "github" ? `PR #${number}` : `MR !${number}`;
+		const colored =
+			state === "open"
+				? ctx.ui.theme.fg("success", label)
+				: state === "draft"
+					? ctx.ui.theme.fg("muted", label)
+					: state === "closed"
+						? ctx.ui.theme.fg("error", label)
+						: `${MERGED_COLOR}${label}${DEFAULT_FG}`;
 		const requestPath = repository.forge === "github" ? "pull" : "-/merge_requests";
 		const url = `${repository.webUrl}/${requestPath}/${number}`;
-		const link = `\u001b]8;;${url}\u001b\\${ctx.ui.theme.fg("accent", label)}\u001b]8;;\u001b\\`;
+		const link = `\u001b]8;;${url}\u001b\\${colored}\u001b]8;;\u001b\\`;
 		ctx.ui.setStatus(STATUS_ID, link);
 	};
 
