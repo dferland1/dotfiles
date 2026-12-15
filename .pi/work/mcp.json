@@ -1,0 +1,21 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "vercel": {
+      "url": "https://mcp.vercel.com",
+      "description": "Vercel projects, deployments, logs, and documentation"
+    },
+    "linear": {
+      "url": "https://mcp.linear.app/mcp",
+      "description": "Linear issues, projects, cycles, and comments"
+    },
+    "posthog": {
+      "url": "https://mcp.posthog.com/mcp",
+      "description": "PostHog analytics, insights, feature flags, and error tracking"
+    },
+    "supabase": {
+      "url": "https://mcp.supabase.com/mcp",
+      "description": "Supabase projects, databases, edge functions, and documentation"
+    }
+  }
+}

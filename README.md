@@ -30,6 +30,11 @@ Use `/login` in the work profile if your provider requires it. Do not copy
 personal credentials or sessions into the work profile. The profile does not
 isolate inherited environment variables or restrict filesystem access.
 
+The work profile adds the Vercel, Linear, PostHog, and Supabase MCP servers
+from `.pi/work/mcp.json`. They use OAuth. Sign in once per server, for example
+`pi-work mcp login linear`, or use `/mcp` in a session. Tokens stay in
+`~/.pi/work`, outside this repo.
+
 ## Pi adversarial review
 
 Run `/review` to review staged, unstaged, and untracked changes, or `/review main`
