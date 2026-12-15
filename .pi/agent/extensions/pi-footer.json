@@ -5,6 +5,20 @@
   "lines": [
     [
       {
+        "id": "profile",
+        "type": "event",
+        "enabled": true,
+        "options": {
+          "widgetId": "profile",
+          "raw": true,
+          "hideWhenEmpty": true,
+          "icon": "",
+          "fg": "red",
+          "bg": "default",
+          "bold": true
+        }
+      },
+      {
         "id": "model-provider-mwgggg3o-w2ufu6",
         "type": "model-provider",
         "enabled": true,
