@@ -6,10 +6,10 @@ stow --no-folding .
 
 ## Shared agent skills
 
-- `issue-plan` investigates the issue referenced by the current branch and
+- `plan-issue` investigates the issue referenced by the current branch and
   returns a short fix plan without changing code or the tracker. It detects the
   tracker from project evidence and uses existing authenticated integrations.
-- `pr` writes pull request bodies (summary visual, evidence, merge danger).
+- `open-pr` writes pull request bodies (summary visual, evidence, merge danger).
   Vendored from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr)
   under its MIT license; to update, re-download its files and review the diff.
 

@@ -1,5 +1,5 @@
 ---
-name: issue-plan
+name: plan-issue
 description: Investigate the issue associated with the current Git branch and prepare a short, evidence-based fix plan. Use when asked to investigate a branch's issue, plan a ticket fix, or identify the current issue in GitHub, GitLab, Jira, Linear, or another tracker. Detect the tracker from project evidence rather than assuming it matches the Git host. Planning only, no implementation or issue updates.
 ---
 
