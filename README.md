@@ -26,7 +26,6 @@ personal skills directory was created during the session.
 ## Pi work profile
 
 Run `pi-work` from a work repo to use `~/.pi/work` instead of `~/.pi/agent`.
-Run `rex-work` to start the same profile in a Rex session named `work`.
 Use `/login` in the work profile if your provider requires it. Do not copy
 personal credentials or sessions into the work profile. The profile does not
 isolate inherited environment variables or restrict filesystem access.
