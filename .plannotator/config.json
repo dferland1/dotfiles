@@ -10,9 +10,17 @@
     "lineBgIntensity": "subtle",
     "lineDiffType": "word-alt",
     "diffIndicators": "none",
-    "diffStyle": "unified"
+    "diffStyle": "split",
+    "expandUnchanged": false,
+    "semantic": true
   },
   "agentTool": true,
+  "inboxTool": {
+    "pi": true
+  },
+  "inboxCodeReview": true,
+  "inboxBranchReviews": true,
+  "inboxTailscale": true,
   "starAsk": {
     "canStar": true,
     "checkedAt": "2026-11-21T01:22:47.713Z",
@@ -20,8 +28,63 @@
     "surface": "review"
   },
   "theme": {
-    "mode": "light",
-    "light": "plannotator",
+    "mode": "system",
+    "light": "vitesse",
     "dark": "plannotator"
-  }
+  },
+  "inboxNotifications": {
+    "enabled": true,
+    "dismissed": false
+  },
+  "favicon": "yellow",
+  "inboxSound": {
+    "enabled": false
+  },
+  "inboxSidebar": {
+    "top": [
+      "search",
+      "new-message",
+      "inbox",
+      "drafts",
+      "board",
+      "scheduled",
+      "artifacts",
+      "reviews"
+    ],
+    "bottom": [
+      "copy-prompt",
+      "usage",
+      "settings"
+    ],
+    "hidden": [
+      "copy-prompt"
+    ],
+    "v": 2
+  },
+  "inboxSidebarRev": 1,
+  "inboxRows": [
+    "compact",
+    "hideAgents",
+    "hideProject",
+    "relativeTime",
+    "marksProjects",
+    "repoLogo",
+    "statusMark",
+    "hidePulls",
+    "hideMachineNames"
+  ],
+  "inboxRowsRev": 92,
+  "inboxRowsDefaults": 2,
+  "inboxRowsPrev": [
+    "compact",
+    "hideAgents",
+    "hideProject",
+    "marksProjects",
+    "repoLogo",
+    "statusMark",
+    "hidePulls",
+    "hideMachineNames"
+  ],
+  "inboxRowsBy": null,
+  "inboxTextSize": 14
 }
