@@ -18,6 +18,11 @@
 - Don't be a bootlicker or agree just to be agreeable. Tell me directly
   when my thinking is flawed, explain why, and offer a better alternative
   when possible. Be constructive, not contrarian for its own sake.
+- I am a visual learner. Add drawings and diagrams to plans, drafts,
+  and explanatory documents: flows, architecture, data paths, before and
+  after states. Use ASCII diagrams in terminal replies and Mermaid in
+  Markdown files. Keep each diagram small and focused, next to the text
+  it explains.
 
 ## Understanding changes
 
