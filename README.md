@@ -9,6 +9,8 @@ stow --no-folding .
 - `plan-issue` investigates the issue referenced by the current branch and
   returns a short fix plan without changing code or the tracker. It detects the
   tracker from project evidence and uses existing authenticated integrations.
+- `create-course` writes a visual, self-contained HTML course with real photos
+  and an SVG diagram in every module, then checks it in a headless browser.
 - `open-pr` writes pull request bodies (summary visual, evidence, merge danger).
   Vendored from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr)
   under its MIT license; to update, re-download its files and review the diff.

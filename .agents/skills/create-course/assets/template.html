@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course: TOPIC</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<!-- Shared arrowheads. Reference with marker-end="url(#arr)", url(#arr-a) (accent) or url(#arr-b) (bad). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-muted"/></marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-accent"/></marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker>
+  </defs>
+</svg>
+<main>
+
+<h1>TITLE</h1>
+<p class="lead">What the course covers, its parts, and its sources (commit, date). Every module starts with a picture; the text under it adds the details.</p>
+
+<div class="hero">
+  <figure style="margin:0">
+    <img src="img/HERO.jpg" alt="Describe the photo">
+    <figcaption>What the reader looks at, and why it matters.</figcaption>
+  </figure>
+  <div class="tldr">
+    <strong>The course in N steps</strong>
+    <ol>
+      <li><strong>Step</strong> - one line.</li>
+    </ol>
+  </div>
+</div>
+
+<nav class="toc">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#m1">Module 1 - NAME</a></li>
+    <li><a href="#quiz">Check your understanding</a></li>
+  </ol>
+</nav>
+
+<div class="part">Part 1 - NAME</div>
+
+<h2 id="m1">Module 1 - NAME</h2>
+<div class="box goal"><p><strong>Goal:</strong> one sentence.</p></div>
+
+<!-- Diagram first, text after. Box classes: box, box-code, box-accent, box-warn, box-bad, box-legacy.
+     Text classes: title, small, mono, head, t-accent, t-bad, t-warn, t-legacy. Lines: line, line-accent, line-bad, dash. -->
+<figure class="diagram">
+<svg viewBox="0 0 900 140" role="img" aria-label="Describe the whole diagram in one sentence">
+  <rect x="10" y="40" width="200" height="56" rx="8" class="box"/>
+  <text x="24" y="64" class="title">Step A</text>
+  <text x="24" y="82" class="small">detail</text>
+  <rect x="300" y="40" width="200" height="56" rx="8" class="box-accent"/>
+  <text x="314" y="64" class="title">Step B</text>
+  <line x1="210" y1="68" x2="298" y2="68" class="line" marker-end="url(#arr)"/>
+  <g transform="translate(500,40)"><circle r="11" class="pin"/><text y="4" text-anchor="middle" class="pin-t">1</text></g>
+</svg>
+<figcaption>How to read the diagram.</figcaption>
+</figure>
+
+<div class="box note"><p><strong>Note:</strong> a hazard or an invariant.</p></div>
+<div class="box pain"><p><strong>Pain:</strong> a known problem, with its evidence.</p></div>
+
+<h2 id="quiz">Check your understanding</h2>
+<details><summary>1. A question that tests a diagram?</summary>
+<p>The answer, with a pointer back to the diagram.</p></details>
+
+<footer>Sources: … Example values that are not real data are marked here.</footer>
+</main>
+</body>
+</html>
