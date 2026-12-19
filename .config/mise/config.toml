@@ -36,6 +36,8 @@ uv = "latest"
 claude = "latest"
 ffmpeg = "latest"
 tailscale = "latest"
+"github:backnotprop/plannotator" = "latest"
+btop = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
