@@ -3,6 +3,9 @@ vim.o.wrap = false
 
 vim.o.tabstop = 2
 vim.o.shiftwidth = 2
+if vim.env.REX_BLOCK or vim.env.SSH_CONNECTION then
+	vim.g.clipboard = 'osc52'
+end
 vim.o.clipboard = 'unnamedplus'
 
 vim.o.smartcase = true
@@ -129,6 +132,19 @@ vim.lsp.config('prismals', {
 	root_markers = { 'prisma.config.ts', 'package.json' },
 })
 vim.lsp.enable('prismals')
+
+local oxfmt_root_dir = vim.lsp.config.oxfmt.root_dir
+vim.lsp.config('oxfmt', {
+	root_dir = function(bufnr, on_dir)
+		oxfmt_root_dir(bufnr, function(root)
+			local ft = vim.bo[bufnr].filetype
+			if not root and (ft == 'json' or ft == 'jsonc' or ft == 'json5') then
+				root = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))
+			end
+			on_dir(root)
+		end)
+	end,
+})
 vim.lsp.enable('oxfmt')
 vim.lsp.enable('oxlint')
 vim.lsp.enable('tilt_ls')

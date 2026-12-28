@@ -68,6 +68,7 @@ few things aren't installable that way:
   [Monaspace releases](https://github.com/githubnext/monaspace/releases). On
   Linux, copy the `Monaspace Neon/*.otf` files into `~/.local/share/fonts/` and
   run `fc-cache -f`.
-- **Linux clipboard**: nvim uses `clipboard = unnamedplus`. For system-clipboard
-  yank/paste you need a provider - `wl-clipboard` (Wayland) or `xclip`/`xsel`
-  (X11). Built in on macOS, so nothing to install there.
+- **Neovim clipboard**: In Rex or over SSH, Neovim uses OSC 52 to copy yanks
+  to the client clipboard. The client terminal must support OSC 52. Outside
+  Rex and SSH, Neovim uses the local clipboard provider, such as `wl-clipboard`
+  (Wayland), `xclip`/`xsel` (X11), or `pbcopy` (macOS).
