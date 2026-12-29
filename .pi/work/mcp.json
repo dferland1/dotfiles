@@ -12,6 +12,11 @@
     "posthog": {
       "url": "https://mcp.posthog.com/mcp",
       "description": "PostHog analytics, insights, feature flags, and error tracking"
+    },
+    "willie-ops": {
+      "url": "https://app.meetwillie.com/api/mcp/ops",
+      "description": "Willie Ops server",
+      "enabled": false
     }
   }
 }
