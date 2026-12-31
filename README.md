@@ -37,6 +37,10 @@ from `.pi/work/mcp.json`. They use OAuth. Sign in once per server, for example
 `pi-work mcp login linear`, or use `/mcp` in a session. Tokens stay in
 `~/.pi/work`, outside this repo.
 
+`/pr-mcp` connects the Willie ops MCP server of the current worktree's PR preview
+as `willie-pr`, for the current session only. It uses the staging database. The
+source is `.pi/work/extensions/pr-mcp.ts`.
+
 ## Pi adversarial review
 
 Run `/review` to review staged, unstaged, and untracked changes, or `/review main`
