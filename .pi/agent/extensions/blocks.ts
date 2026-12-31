@@ -115,8 +115,7 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 		}
 		const theme = state.runtime.ctx.ui.theme;
 		const language = /^[a-z0-9_+.#-]+$/.test(block.language) ? block.language : "code";
-		const title = `${truncateToWidth(language, width - 2)} `;
-		const header = theme.fg("mdCodeBlockBorder", title + "─".repeat(width - visibleWidth(title)));
+		const header = theme.fg("muted", truncateToWidth(language, width));
 		const toolbar = [""];
 		const actions: Action[] = ["copy"];
 		if (block.runnable) {
@@ -136,7 +135,7 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 			wrapTextWithAnsi(line.startsWith(indent) ? line.slice(indent.length) : line, width),
 		);
 		const rule = theme.fg("mdCodeBlockBorder", "─".repeat(width));
-		return [header, ...body, rule, ...toolbar, ...lines.slice(end + 1)];
+		return [rule, header, ...body, rule, ...toolbar, ...lines.slice(end + 1)];
 	};
 
 	markdown.render = function (width) {
