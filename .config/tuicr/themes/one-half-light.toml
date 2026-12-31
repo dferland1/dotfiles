@@ -1,0 +1,51 @@
+# Palette from the One Half Light colorscheme used by Neovim.
+panel_bg = "#fafafa"
+bg_highlight = "#bfceff"
+fg_primary = "#383a42"
+fg_secondary = "#545760"
+fg_dim = "#696c77"
+
+diff_add = "#316932"
+diff_add_bg = "#cfe3cf"
+diff_del = "#a1322b"
+diff_del_bg = "#f4d1cd"
+diff_context = "#383a42"
+diff_hunk_header = "#0184bc"
+expanded_context_fg = "#696c77"
+
+syntax_add_bg = "#cfe3cf"
+syntax_del_bg = "#f4d1cd"
+syntax_theme = "one-half-light.tmTheme"
+
+file_added = "#316932"
+file_modified = "#875c00"
+file_deleted = "#a1322b"
+file_renamed = "#a626a4"
+
+reviewed = "#316932"
+pending = "#875c00"
+
+comment_note = "#0184bc"
+comment_suggestion = "#a626a4"
+comment_issue = "#a1322b"
+comment_praise = "#316932"
+
+border_focused = "#0184bc"
+border_unfocused = "#a0a1a7"
+status_bar_bg = "#e1e1e1"
+cursor_color = "#0184bc"
+cursor_line_bg = "#f0f0f0"
+branch_name = "#a626a4"
+help_indicator = "#545760"
+
+message_info_fg = "#383a42"
+message_info_bg = "#bbdcea"
+message_warning_fg = "#383a42"
+message_warning_bg = "#f6e5b8"
+message_error_fg = "#383a42"
+message_error_bg = "#f4d1cd"
+update_badge_fg = "#383a42"
+update_badge_bg = "#bfceff"
+
+mode_fg = "#383a42"
+mode_bg = "#bfceff"
