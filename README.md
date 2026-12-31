@@ -44,13 +44,13 @@ source is `.pi/work/extensions/pr-mcp.ts`.
 ## Pi code blocks
 
 In fullscreen Pi, finished assistant replies show clickable buttons below fenced
-code blocks. Their icons need a Nerd Font:
+code blocks:
 
--  **Copy** copies the code without its Markdown fence. In headless Rex,
+- **Copy** copies the code without its Markdown fence. In headless Rex,
   Pi sends the text to the client clipboard using OSC 52.
--  **Pi** stages a native `!` command without replacing a draft.
+- **Pi** stages a native `!` command without replacing a draft.
   Review it and press Enter to run it in the current session.
--  **Rex** opens the script for review. Press Enter to run it
+- **Rex** opens the script for review. Press Enter to run it
   or Escape to cancel. It opens a split to the right in the same working
   directory and keeps the output visible after exit.
 
