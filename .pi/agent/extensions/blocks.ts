@@ -11,7 +11,7 @@ import {
 } from "@earendil-works/pi-tui";
 
 // Nerd Font icons: copy, play, split pane. The padding widens the click target.
-const buttons = { copy: " \uf0c5 ", pi: " \uf04b ", rex: " \ueb56 " } as const;
+const buttons = { copy: "\uf0c5  ", pi: "\uf04b  ", rex: "\ueb56  " } as const;
 type Action = keyof typeof buttons;
 type Block = { code: string; language: string; runnable: boolean };
 type Runtime = { pi: ExtensionAPI; ctx: ExtensionContext; anchor?: string; running: boolean };
@@ -25,7 +25,7 @@ type AssistantView = {
 	markdownSlots?: { kind: string; markdown: Markdown }[];
 };
 
-const pad = "  ";
+const rightPadding = 2;
 const minWidth = 12;
 const shells = new Set(["bash", "sh", "fish", "zsh"]);
 const unsafeScriptText = /(?![\t\n])\p{Cc}|\p{Bidi_Control}/u;
@@ -116,8 +116,8 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 		}
 		const theme = state.runtime.ctx.ui.theme;
 		const language = /^[a-z0-9_+.#-]+$/.test(block.language) ? block.language : "code";
-		const header = pad + theme.fg("muted", truncateToWidth(language, width - 2 * pad.length));
-		const toolbar = [" "];
+		const header = theme.fg("muted", truncateToWidth(language, width));
+		const toolbar = [""];
 		const actions: Action[] = ["copy"];
 		if (block.runnable) {
 			actions.push("pi");
@@ -128,13 +128,12 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 			const button = `${prefix}${id}:${action}\x07${theme.fg("accent", label)}`;
 			const row = toolbar.at(-1) ?? "";
 			if (visibleWidth(row) + label.length <= width) toolbar[toolbar.length - 1] += button;
-			else toolbar.push(` ${button}`);
+			else toolbar.push(button);
 		}
 		const end = lines.length - (lines.at(-1) === "" ? 2 : 1);
 		const indent = this.theme?.codeBlockIndent ?? "  ";
 		const body = lines.slice(1, end).flatMap((line) =>
-			wrapTextWithAnsi(line.startsWith(indent) ? line.slice(indent.length) : line, width - 2 * pad.length)
-				.map((row) => pad + row),
+			wrapTextWithAnsi(line.startsWith(indent) ? line.slice(indent.length) : line, width - rightPadding),
 		);
 		const shaded = ["", ...body, ""].map((line) =>
 			theme.bg("userMessageBg", line + " ".repeat(Math.max(0, width - visibleWidth(line)))),
