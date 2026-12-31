@@ -8,10 +8,10 @@ Load the Rex skill and confirm the target pane. Use the installed tuicr binary f
 
 ```fish
 set -l tuicr (mise where github:agavra/tuicr@latest)/tuicr
-rex split -b "$REX_BLOCK" --split=right --ratio 63 --label 'tuicr Review' -c "$repo" --shell=none --json -- /usr/bin/env PATH=/usr/bin:/bin "$tuicr" --no-update-check -w
+rex split -b "$REX_BLOCK" --split=right --ratio 63 --label 'tuicr Review' -c "$repo" --shell=none --json -- "$tuicr" --no-update-check -w
 ```
 
-For the `tuicr review` commands below, use `/usr/bin/env PATH=/usr/bin:/bin "$tuicr"` in place of `tuicr`. This avoids a blocking `glab` probe in tuicr 0.31.0 on `david-server`. In the example, `$repo` is the absolute repository root. If Rex cannot identify the current pane, ask which pane to use rather than opening one elsewhere.
+Use the same installed binary for the `tuicr review` commands below. In the example, `$repo` is the absolute repository root. If Rex cannot identify the current pane, ask which pane to use rather than opening one elsewhere.
 
 Verify the split with `rex capture` and identify the matching session with `tuicr review list --repo "$repo"`. Tell me to press `c` on a diff line to comment and use `:w` to save. End the turn without waiting for me to finish.
 
