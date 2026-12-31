@@ -25,7 +25,7 @@ type AssistantView = {
 	markdownSlots?: { kind: string; markdown: Markdown }[];
 };
 
-const rightPadding = 2;
+const codePadding = "  ";
 const minWidth = 12;
 const shells = new Set(["bash", "sh", "fish", "zsh"]);
 const unsafeScriptText = /(?![\t\n])\p{Cc}|\p{Bidi_Control}/u;
@@ -133,7 +133,8 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 		const end = lines.length - (lines.at(-1) === "" ? 2 : 1);
 		const indent = this.theme?.codeBlockIndent ?? "  ";
 		const body = lines.slice(1, end).flatMap((line) =>
-			wrapTextWithAnsi(line.startsWith(indent) ? line.slice(indent.length) : line, width - rightPadding),
+			wrapTextWithAnsi(line.startsWith(indent) ? line.slice(indent.length) : line, width - 2 * codePadding.length)
+				.map((row) => codePadding + row),
 		);
 		const shaded = ["", ...body, ""].map((line) =>
 			theme.bg("userMessageBg", line + " ".repeat(Math.max(0, width - visibleWidth(line)))),
