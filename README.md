@@ -66,7 +66,7 @@ then run `/reload` in Pi. Tests: `bun test ./.pi/agent/tests/review.test.ts`.
 Most config is managed via [mise](https://mise.jdx.dev) (`mise install`), but a
 few things aren't installable that way:
 
-- **Fonts**: install `Monaspace Neon NF` (ghostty). It is a Nerd Font, so it
+- **Fonts**: install `Monaspace Neon NF`. It is a Nerd Font, so it
   also covers the icon glyphs used by eza/starship/lualine. Get it from
   `monaspace-nerdfonts-*.zip` in the
   [Monaspace releases](https://github.com/githubnext/monaspace/releases). On

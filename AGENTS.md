@@ -8,8 +8,8 @@
   edits to unrelated code. Surface those as suggestions instead.
 - Inspect the repository and its local instructions before making changes.
 - Prefer small, targeted edits.
-- I run agents inside Rex (the terminal multiplexer, `rex`), on
-  david-server, from my MacBook.
+- I use the Rex app as my terminal on my MacBook. I run agents in Rex
+  sessions on `david-server`. Use Rex when giving me terminal setup advice.
 
 ## Communication
 
