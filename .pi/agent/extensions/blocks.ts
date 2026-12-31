@@ -10,8 +10,8 @@ import {
 	type Component, type Token,
 } from "@earendil-works/pi-tui";
 
-// Nerd Font icons: copy, play, split pane. The padding widens the click target.
-const buttons = { copy: "\uf0c5  ", pi: "\uf04b  ", rex: "\ueb56  " } as const;
+// Nerd Font Codicons, so all three share one outline style: copy, play, split pane. The padding widens the click target.
+const buttons = { copy: "\uebcc  ", pi: "\ueb2c  ", rex: "\ueb56  " } as const;
 type Action = keyof typeof buttons;
 type Block = { code: string; language: string; runnable: boolean };
 type Runtime = { pi: ExtensionAPI; ctx: ExtensionContext; anchor?: string; running: boolean };

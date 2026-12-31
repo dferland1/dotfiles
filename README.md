@@ -46,9 +46,9 @@ source is `.pi/work/extensions/pr-mcp.ts`.
 In fullscreen Pi, finished assistant replies show clickable icons below fenced
 code blocks. The icons need a Nerd Font:
 
--  **Copy** copies the code without its Markdown fence. In headless Rex,
+-  **Copy** copies the code without its Markdown fence. In headless Rex,
   Pi sends the text to the client clipboard using OSC 52.
--  **Run in Pi** stages a native `!` command without replacing a draft.
+-  **Run in Pi** stages a native `!` command without replacing a draft.
   Review it and press Enter to run it in the current session.
 -  **Run in Rex** opens the script for review. Press Enter to run it
   or Escape to cancel. It opens a split to the right in the same working
