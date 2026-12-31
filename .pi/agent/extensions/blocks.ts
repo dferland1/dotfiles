@@ -10,12 +10,14 @@ import {
 	type Component, type Token,
 } from "@earendil-works/pi-tui";
 
-const buttons = { copy: "[Copy]", pi: "[Run in Pi]", rex: "[Run in Rex]" } as const;
+// Nerd Font icons: copy, play, split pane. The padding widens the click target.
+const buttons = { copy: " \uf0c5 ", pi: " \uf04b ", rex: " \ueb56 " } as const;
 type Action = keyof typeof buttons;
 type Block = { code: string; language: string; runnable: boolean };
 type Runtime = { pi: ExtensionAPI; ctx: ExtensionContext; anchor?: string; running: boolean };
 type Patch = { runtime?: Runtime };
 type CodeMarkdown = Component & {
+	theme?: { codeBlockIndent?: string };
 	renderToken(token: Token, width: number, ...rest: unknown[]): string[];
 };
 type AssistantView = {
@@ -23,6 +25,8 @@ type AssistantView = {
 	markdownSlots?: { kind: string; markdown: Markdown }[];
 };
 
+const pad = "  ";
+const minWidth = 12;
 const shells = new Set(["bash", "sh", "fish", "zsh"]);
 const unsafeScriptText = /(?![\t\n])\p{Cc}|\p{Bidi_Control}/u;
 
@@ -105,7 +109,7 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 
 	markdown.renderToken = function (token, width, ...rest) {
 		const lines = renderToken.call(this, token, width, ...rest);
-		if (!state.runtime || width < buttons.copy.length) return lines;
+		if (!state.runtime || width < minWidth) return lines;
 		const block = readBlock(token);
 		if (!block || lines.length < 2) return lines;
 		let id = ids.get(token.raw);
@@ -116,7 +120,8 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 		}
 		const theme = state.runtime.ctx.ui.theme;
 		const language = /^[a-z0-9_+.#-]+$/.test(block.language) ? block.language : "code";
-		const toolbar = [theme.fg("muted", truncateToWidth(` ${language}`, width))];
+		const header = pad + theme.fg("muted", truncateToWidth(language, width - 2 * pad.length));
+		const toolbar = [" "];
 		const actions: Action[] = ["copy"];
 		if (block.runnable) {
 			actions.push("pi");
@@ -124,15 +129,18 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 		}
 		for (const action of actions) {
 			const label = buttons[action];
-			if (label.length > width) continue;
 			const button = `${prefix}${id}:${action}\x07${theme.fg("accent", label)}`;
 			const row = toolbar.at(-1) ?? "";
-			if (visibleWidth(row) + 1 + label.length <= width) toolbar[toolbar.length - 1] += ` ${button}`;
-			else toolbar.push(button);
+			if (visibleWidth(row) + label.length <= width) toolbar[toolbar.length - 1] += button;
+			else toolbar.push(` ${button}`);
 		}
 		const end = lines.length - (lines.at(-1) === "" ? 2 : 1);
-		const body = lines.slice(1, end).flatMap((line) => wrapTextWithAnsi(line, width));
-		const shaded = [...toolbar, ...body].map((line) =>
+		const indent = this.theme?.codeBlockIndent ?? "  ";
+		const body = lines.slice(1, end).flatMap((line) =>
+			wrapTextWithAnsi(line.startsWith(indent) ? line.slice(indent.length) : line, width - 2 * pad.length)
+				.map((row) => pad + row),
+		);
+		const shaded = ["", header, ...body, ...toolbar, ""].map((line) =>
 			theme.bg("userMessageBg", line + " ".repeat(Math.max(0, width - visibleWidth(line)))),
 		);
 		return [...shaded, ...lines.slice(end + 1)];
