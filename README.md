@@ -43,21 +43,21 @@ source is `.pi/work/extensions/pr-mcp.ts`.
 
 ## Pi code blocks
 
-Run `/blocks` to pick a fenced code block from the latest assistant reply on
-this branch. Choose an action:
+In fullscreen Pi, finished assistant replies show mouse buttons on fenced
+code blocks:
 
-- **Copy to clipboard** copies the code without the Markdown fence. In a
-  headless Rex session, Pi sends the text to the client using OSC 52.
-- **Stage in Pi** fills the editor with a native `!` command. Review it and
-  press Enter to run it. Pi shows the output in the current session.
-- **Run in a new Rex split** lets you review or edit the script, then asks
-  for confirmation. It opens a split to the right in the same working
-  directory and keeps the output visible after exit.
+- **Copy** copies the code without its Markdown fence. In headless Rex,
+  Pi sends the text to the client clipboard using OSC 52.
+- **Run in Pi** stages a native `!` command without replacing a draft.
+  Review it and press Enter to run it in the current session.
+- **Run in Rex** lets you review or edit the script before confirming.
+  It opens a split to the right in the same working directory and keeps
+  the output visible after exit.
 
-Only closed `bash`, `sh`, `fish`, and `zsh` blocks offer run actions. The Rex
-option appears only inside Rex. The script runs only after you submit it in
-Pi or confirm it for Rex. The extension uses [Pi's extension API](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/extensions.md)
-and [Rex splits](https://www.superlogical.com/rex/docs).
+Only `bash`, `sh`, `fish`, and `zsh` blocks offer run buttons. **Run in Rex**
+appears only inside Rex. The extension wraps Pi 1.12's internal Markdown
+renderer because [Pi's extension API](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/extensions.md)
+does not expose a per-block button hook.
 
 Source: `.pi/agent/extensions/blocks.ts`. Run `/reload` after linking it into
 `~/.pi/agent/extensions/`.
