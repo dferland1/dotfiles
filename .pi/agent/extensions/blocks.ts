@@ -25,7 +25,6 @@ type AssistantView = {
 	markdownSlots?: { kind: string; markdown: Markdown }[];
 };
 
-const codePadding = "  ";
 const minWidth = 12;
 const shells = new Set(["bash", "sh", "fish", "zsh"]);
 const unsafeScriptText = /(?![\t\n])\p{Cc}|\p{Bidi_Control}/u;
@@ -132,18 +131,11 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 		}
 		const end = lines.length - (lines.at(-1) === "" ? 2 : 1);
 		const indent = this.theme?.codeBlockIndent ?? "  ";
-		const code = lines.slice(1, end).map((line) => line.startsWith(indent) ? line.slice(indent.length) : line);
-		const source = block.code.split("\n");
-		// Pi paints languages it cannot highlight, such as fish, in one flat color that clashes with the shading.
-		const flat = code.length === source.length && code.every((line, i) => line === theme.fg("mdCodeBlock", source[i]));
-		const body = (flat ? source.map((line) => theme.fg("text", line)) : code).flatMap((line) =>
-			wrapTextWithAnsi(line, width - 2 * codePadding.length)
-				.map((row) => codePadding + row),
+		const body = lines.slice(1, end).flatMap((line) =>
+			wrapTextWithAnsi(line.startsWith(indent) ? line.slice(indent.length) : line, width),
 		);
-		const shaded = ["", ...body, ""].map((line) =>
-			theme.bg("toolPendingBg", line + " ".repeat(Math.max(0, width - visibleWidth(line)))),
-		);
-		return [header, ...shaded, ...toolbar, ...lines.slice(end + 1)];
+		const rule = theme.fg("mdCodeBlockBorder", "─".repeat(width));
+		return [header, rule, ...body, rule, ...toolbar, ...lines.slice(end + 1)];
 	};
 
 	markdown.render = function (width) {
