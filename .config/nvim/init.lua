@@ -28,6 +28,7 @@ vim.pack.add({
 	'https://github.com/lewis6991/gitsigns.nvim',
 	'https://github.com/rrethy/vim-illuminate',
 	'https://github.com/MunifTanjim/nui.nvim',
+	'https://github.com/nvim-tree/nvim-web-devicons',
 	{ src = 'https://github.com/nvim-neo-tree/neo-tree.nvim', version = 'v3.x' },
 	'https://github.com/MeanderingProgrammer/render-markdown.nvim',
 	'https://github.com/karb94/neoscroll.nvim',

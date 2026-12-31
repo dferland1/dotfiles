@@ -49,6 +49,10 @@
       "rev": "4916d6592ede8c07973490d9322f187e07dfefac",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
+    "nvim-web-devicons": {
+      "rev": "1058ecdb7f3b6395dd464b02581ee0e4b1ff44d9",
+      "src": "https://github.com/nvim-tree/nvim-web-devicons"
+    },
     "onehalf": {
       "rev": "cb25877a6aada5ef98681950b85bd9f9f7f29a59",
       "src": "https://github.com/ClearAspect/onehalf"
