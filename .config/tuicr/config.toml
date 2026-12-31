@@ -1,9 +1,0 @@
-theme = "one-half-light"
-transparent_background = false
-
-# A key cannot both run an action and start a sequence, so expand/collapse
-# moves from Space to Space Space.
-[keys.normal]
-"<Space>" = "none"
-"<Space>e" = "toggle-file-list"
-"<Space><Space>" = "toggle-expand"
