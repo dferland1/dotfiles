@@ -125,7 +125,7 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 		}
 		for (const action of actions) {
 			const label = buttons[action];
-			const button = `${prefix}${id}:${action}\x07${theme.fg("accent", label)}`;
+			const button = `${prefix}${id}:${action}\x07${theme.fg("muted", label)}`;
 			const row = toolbar.at(-1) ?? "";
 			if (visibleWidth(row) + label.length <= width) toolbar[toolbar.length - 1] += button;
 			else toolbar.push(button);
