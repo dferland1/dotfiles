@@ -141,7 +141,7 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 				.map((row) => codePadding + row),
 		);
 		const shaded = ["", ...body, ""].map((line) =>
-			theme.bg("userMessageBg", line + " ".repeat(Math.max(0, width - visibleWidth(line)))),
+			theme.bg("toolPendingBg", line + " ".repeat(Math.max(0, width - visibleWidth(line)))),
 		);
 		return [header, ...shaded, ...toolbar, ...lines.slice(end + 1)];
 	};
