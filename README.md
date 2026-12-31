@@ -50,8 +50,8 @@ code blocks. The icons need a Nerd Font:
   Pi sends the text to the client clipboard using OSC 52.
 -  **Run in Pi** stages a native `!` command without replacing a draft.
   Review it and press Enter to run it in the current session.
--  **Run in Rex** lets you review or edit the script before confirming.
-  It opens a split to the right in the same working directory and keeps
+-  **Run in Rex** opens the script for review. Press Enter to run it
+  or Escape to cancel. It opens a split to the right in the same working directory and keeps
   the output visible after exit.
 
 Only `bash`, `sh`, `fish`, and `zsh` blocks offer run icons. **Run in Rex**

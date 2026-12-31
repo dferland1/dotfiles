@@ -74,13 +74,9 @@ async function activate(state: Patch, runtime: Runtime, action: Action, block: B
 			ctx.ui.setEditorText(stageCommand(block.language, block.code));
 			ctx.ui.notify("Review the command, then press Enter to run it in Pi.", "info");
 		} else if (anchor) {
-			const script = await ctx.ui.editor(`Review ${block.language} script for a new Rex split`, block.code);
+			const script = await ctx.ui.editor(`Run this ${block.language} script in a new Rex split?`, block.code);
 			if (!script?.trim() || state.runtime !== runtime) return;
 			if (unsafeScriptText.test(script)) throw new Error("Script contains unsupported control characters.");
-			const choice = await ctx.ui.select("Run the reviewed script in a new Rex split?", ["Cancel", "Run script"], {
-				blockedKind: "permission",
-			});
-			if (choice !== "Run script" || state.runtime !== runtime) return;
 			const result = await pi.exec("rex", [
 				"split", "-b", anchor, "-c", ctx.cwd, "--split=right", "--keep-open",
 				"--shell=none", "--", block.language, "-c", script,
