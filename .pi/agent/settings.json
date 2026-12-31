@@ -10,7 +10,8 @@
     "npm:pi-web-access",
     "npm:pi-footer",
     "npm:@plannotator/pi-extension",
-    "https://github.com/earendil-works/pi-claude-code"
+    "https://github.com/earendil-works/pi-claude-code",
+    "npm:@plannotator/artifact-server-pi@0.2.0"
   ],
   "extensions": [
     "+builtin:llama.cpp",
