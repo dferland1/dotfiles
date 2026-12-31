@@ -11,7 +11,7 @@ import {
 } from "@earendil-works/pi-tui";
 
 // Nerd Font Codicons, so all three share one outline style: copy, play, split pane. The padding widens the click target.
-const buttons = { copy: "\uebcc  ", pi: "\ueb2c  ", rex: "\ueb56  " } as const;
+const buttons = { copy: "\uebcc  Copy   ", pi: "\ueb2c  Pi   ", rex: "\ueb56  Rex   " } as const;
 type Action = keyof typeof buttons;
 type Block = { code: string; language: string; runnable: boolean };
 type Runtime = { pi: ExtensionAPI; ctx: ExtensionContext; anchor?: string; running: boolean };
