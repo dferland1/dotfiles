@@ -43,7 +43,7 @@ source is `.pi/work/extensions/pr-mcp.ts`.
 
 ## Pi code blocks
 
-In fullscreen Pi, finished assistant replies show clickable buttons below fenced
+In fullscreen Pi, finished assistant replies show clickable buttons in fenced
 code blocks:
 
 - **copy** copies the code without its Markdown fence. In headless Rex,

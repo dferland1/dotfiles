@@ -25,6 +25,7 @@ type AssistantView = {
 	markdownSlots?: { kind: string; markdown: Markdown }[];
 };
 
+const codePadding = "  ";
 const minWidth = 12;
 const shells = new Set(["bash", "sh", "fish", "zsh"]);
 const unsafeScriptText = /(?![\t\n])\p{Cc}|\p{Bidi_Control}/u;
@@ -132,10 +133,11 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 		const end = lines.length - (lines.at(-1) === "" ? 2 : 1);
 		const indent = this.theme?.codeBlockIndent ?? "  ";
 		const body = lines.slice(1, end).flatMap((line) =>
-			wrapTextWithAnsi(line.startsWith(indent) ? line.slice(indent.length) : line, width),
+			wrapTextWithAnsi(line.startsWith(indent) ? line.slice(indent.length) : line, width - 2 * codePadding.length)
+				.map((row) => codePadding + row),
 		);
 		const rule = theme.fg("mdCodeBlockBorder", "─".repeat(width));
-		return [rule, header, ...body, rule, ...toolbar, ...lines.slice(end + 1)];
+		return [rule, header, "", ...body, "", ...toolbar, rule, ...lines.slice(end + 1)];
 	};
 
 	markdown.render = function (width) {
