@@ -2,12 +2,11 @@ import { randomUUID } from "node:crypto";
 import {
 	AssistantMessageComponent,
 	copyToClipboard,
-	getMarkdownTheme,
 	type ExtensionAPI,
 	type ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
 import {
-	Container, Markdown, TuiAltScreen, truncateToWidth, visibleWidth,
+	Container, Markdown, TuiAltScreen, truncateToWidth, visibleWidth, wrapTextWithAnsi,
 	type Component, type Token,
 } from "@earendil-works/pi-tui";
 
@@ -116,9 +115,9 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 			blocks.push(block);
 			ids.set(token.raw, id);
 		}
-		const theme = getMarkdownTheme();
+		const theme = state.runtime.ctx.ui.theme;
 		const language = /^[a-z0-9_+.#-]+$/.test(block.language) ? block.language : "code";
-		const toolbar = [theme.codeBlockBorder(truncateToWidth(`╭─ ${language}`, width))];
+		const toolbar = [theme.fg("muted", truncateToWidth(` ${language}`, width))];
 		const actions: Action[] = ["copy"];
 		if (block.runnable) {
 			actions.push("pi");
@@ -127,13 +126,17 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 		for (const action of actions) {
 			const label = buttons[action];
 			if (label.length > width) continue;
-			const button = `${prefix}${id}:${action}\x07${theme.link(label)}`;
+			const button = `${prefix}${id}:${action}\x07${theme.fg("accent", label)}`;
 			const row = toolbar.at(-1) ?? "";
 			if (visibleWidth(row) + 1 + label.length <= width) toolbar[toolbar.length - 1] += ` ${button}`;
 			else toolbar.push(button);
 		}
 		const end = lines.length - (lines.at(-1) === "" ? 2 : 1);
-		return [...toolbar, ...lines.slice(1, end), theme.codeBlockBorder("╰─"), ...lines.slice(end + 1)];
+		const body = lines.slice(1, end).flatMap((line) => wrapTextWithAnsi(line, width));
+		const shaded = [...toolbar, ...body].map((line) =>
+			theme.bg("userMessageBg", line + " ".repeat(Math.max(0, width - visibleWidth(line)))),
+		);
+		return [...shaded, ...lines.slice(end + 1)];
 	};
 
 	markdown.render = function (width) {
