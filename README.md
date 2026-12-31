@@ -46,15 +46,15 @@ source is `.pi/work/extensions/pr-mcp.ts`.
 In fullscreen Pi, finished assistant replies show clickable buttons below fenced
 code blocks:
 
-- **Copy** copies the code without its Markdown fence. In headless Rex,
+- **copy** copies the code without its Markdown fence. In headless Rex,
   Pi sends the text to the client clipboard using OSC 52.
-- **Send** stages a native `!` command without replacing a draft.
+- **send** stages a native `!` command without replacing a draft.
   Review it and press Enter to run it in the current session.
-- **Run** opens the script for review. Press Enter to run it
+- **run** opens the script for review. Press Enter to run it
   or Escape to cancel. It opens a Rex split to the right in the same working
   directory and keeps the output visible after exit.
 
-Only `bash`, `sh`, `fish`, and `zsh` blocks offer **Send** and **Run**. **Run**
+Only `bash`, `sh`, `fish`, and `zsh` blocks offer **send** and **run**. **run**
 appears only inside Rex. The extension wraps Pi 1.12's internal Markdown
 renderer because [Pi's extension API](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/extensions.md)
 does not expose a per-block button hook.

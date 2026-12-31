@@ -11,7 +11,7 @@ import {
 } from "@earendil-works/pi-tui";
 
 // The trailing spaces separate the buttons and widen the click target.
-const buttons = { copy: "Copy   ", pi: "Send   ", rex: "Run   " } as const;
+const buttons = { copy: "copy   ", pi: "send   ", rex: "run   " } as const;
 type Action = keyof typeof buttons;
 type Block = { code: string; language: string; runnable: boolean };
 type Runtime = { pi: ExtensionAPI; ctx: ExtensionContext; anchor?: string; running: boolean };
