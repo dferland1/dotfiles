@@ -115,7 +115,7 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 		}
 		const theme = state.runtime.ctx.ui.theme;
 		const language = /^[a-z0-9_+.#-]+$/.test(block.language) ? block.language : "code";
-		const title = `─ ${truncateToWidth(language, width - 4)} `;
+		const title = `${truncateToWidth(language, width - 2)} `;
 		const header = theme.fg("mdCodeBlockBorder", title + "─".repeat(width - visibleWidth(title)));
 		const toolbar = [""];
 		const actions: Action[] = ["copy"];
