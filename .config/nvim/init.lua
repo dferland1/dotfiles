@@ -28,7 +28,7 @@ vim.pack.add({
 	'https://github.com/lewis6991/gitsigns.nvim',
 	'https://github.com/rrethy/vim-illuminate',
 	'https://github.com/MunifTanjim/nui.nvim',
-	'https://github.com/mikavilpas/yazi.nvim',
+	{ src = 'https://github.com/nvim-neo-tree/neo-tree.nvim', version = 'v3.x' },
 	'https://github.com/MeanderingProgrammer/render-markdown.nvim',
 	'https://github.com/karb94/neoscroll.nvim',
 	'https://github.com/nvim-lualine/lualine.nvim',
@@ -344,18 +344,17 @@ wk.add({
 })
 
 
--- Yazi
-require('yazi').setup({
-	open_for_directories = true,
-	floating_window_scaling_factor = 1.0,
-	yazi_floating_window_border = 'none',
-	keymaps = {
-		show_help = '<c-_>',
+-- File browser
+require('neo-tree').setup({
+	filesystem = {
+		filtered_items = { visible = true },
 	},
 })
 
-vim.keymap.set('n', '<leader>e', '<cmd>Yazi<CR>', { desc = 'Open Yazi' })
-vim.keymap.set('n', '<leader>cw', '<cmd>Yazi cwd<CR>', { desc = 'Open Yazi in cwd' })
+vim.keymap.set('n', '<leader>e', '<cmd>Neotree filesystem toggle reveal<CR>', { desc = 'Toggle file tree' })
+vim.keymap.set('n', '<leader>cw', function()
+	require('neo-tree.command').execute({ source = 'filesystem', dir = vim.fn.getcwd() })
+end, { desc = 'Open file tree in working directory' })
 
 -- Keymaps
 
