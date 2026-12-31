@@ -81,5 +81,5 @@ for i in $(seq 0 13); do magick full.png -crop 1100x1000+0+$((i*1000)) +repage p
 ## 7. Deliver
 
 - Save courses in `~/courses/<topic>/` unless the person names a place.
-- Send the course with the Plannotator Inbox when it is on: attach the HTML, and put one or two section screenshots in the message body.
+- If the artifact server is configured, deliver the HTML and one or two section screenshots there. Share the links in chat. Otherwise, give the local file paths.
 - Say what you added, what you checked, and which values are only examples.

@@ -15,12 +15,10 @@
     "semantic": true
   },
   "agentTool": true,
-  "inboxTool": {
-    "pi": true
-  },
-  "inboxCodeReview": true,
-  "inboxBranchReviews": true,
-  "inboxTailscale": true,
+  "inboxTool": false,
+  "inboxCodeReview": false,
+  "inboxBranchReviews": false,
+  "inboxTailscale": false,
   "starAsk": {
     "canStar": true,
     "checkedAt": "2026-11-21T01:22:47.713Z",
