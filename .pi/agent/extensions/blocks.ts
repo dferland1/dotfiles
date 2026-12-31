@@ -26,6 +26,8 @@ type AssistantView = {
 };
 
 const codePadding = "  ";
+const dim = "\x1b[2m";
+const dimEnd = "\x1b[22m";
 const minWidth = 12;
 const shells = new Set(["bash", "sh", "fish", "zsh"]);
 const unsafeScriptText = /(?![\t\n])\p{Cc}|\p{Bidi_Control}/u;
@@ -138,7 +140,7 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 		const flat = code.length === source.length && code.every((line, i) => line === theme.fg("mdCodeBlock", source[i]));
 		const body = (flat ? source.map((line) => theme.fg("text", line)) : code).flatMap((line) =>
 			wrapTextWithAnsi(line, width - 2 * codePadding.length)
-				.map((row) => codePadding + row),
+				.map((row) => `${codePadding}${dim}${row}${dimEnd}`),
 		);
 		const shaded = ["", ...body, ""].map((line) =>
 			theme.bg("userMessageBg", line + " ".repeat(Math.max(0, width - visibleWidth(line)))),
