@@ -48,13 +48,13 @@ code blocks:
 
 - **Copy** copies the code without its Markdown fence. In headless Rex,
   Pi sends the text to the client clipboard using OSC 52.
-- **Pi** stages a native `!` command without replacing a draft.
+- **Send** stages a native `!` command without replacing a draft.
   Review it and press Enter to run it in the current session.
-- **Rex** opens the script for review. Press Enter to run it
-  or Escape to cancel. It opens a split to the right in the same working
+- **Run** opens the script for review. Press Enter to run it
+  or Escape to cancel. It opens a Rex split to the right in the same working
   directory and keeps the output visible after exit.
 
-Only `bash`, `sh`, `fish`, and `zsh` blocks offer run buttons. **Rex**
+Only `bash`, `sh`, `fish`, and `zsh` blocks offer **Send** and **Run**. **Run**
 appears only inside Rex. The extension wraps Pi 1.12's internal Markdown
 renderer because [Pi's extension API](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/extensions.md)
 does not expose a per-block button hook.
