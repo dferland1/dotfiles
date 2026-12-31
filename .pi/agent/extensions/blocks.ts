@@ -23,7 +23,6 @@ type AssistantView = {
 	markdownSlots?: { kind: string; markdown: Markdown }[];
 };
 
-const key = Symbol.for("davidf.pi-inline-code-buttons");
 const shells = new Set(["bash", "sh", "fish", "zsh"]);
 const unsafeScriptText = /(?![\t\n])\p{Cc}|\p{Bidi_Control}/u;
 
@@ -171,14 +170,12 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 	};
 }
 
-function installPatch(): Patch {
-	const prototype = AssistantMessageComponent.prototype as AssistantMessageComponent & { [key]?: Patch };
-	if (prototype[key]) return prototype[key];
-	const state: Patch = {};
+function installPatch(state: Patch): () => void {
+	const prototype = AssistantMessageComponent.prototype;
 	const enhanced = new WeakSet<Markdown>();
 	const update = prototype.updateContent;
 	// Pi exposes no per-block decoration hook. Limit the patch to finished assistant text slots.
-	prototype.updateContent = function (message, streaming) {
+	const patched: typeof update = function (this: AssistantMessageComponent, message, streaming) {
 		update.call(this, message, streaming);
 		const view = this as unknown as AssistantView;
 		if (!state.runtime || view.isStreaming) return;
@@ -189,16 +186,20 @@ function installPatch(): Patch {
 			markdown.invalidate();
 		}
 	};
-	prototype[key] = state;
-	return state;
+	prototype.updateContent = patched;
+	return () => {
+		if (prototype.updateContent === patched) prototype.updateContent = update;
+	};
 }
 
 export default function (pi: ExtensionAPI): void {
-	const state = installPatch();
+	const state: Patch = {};
+	let uninstall: (() => void) | undefined;
 	pi.on("session_start", async (_event, ctx) => {
 		if (ctx.mode !== "tui") return;
 		await ctx.ui.custom<void>((tui, _theme, _keys, done) => {
 			if (tui instanceof TuiAltScreen) {
+				uninstall ??= installPatch(state);
 				state.runtime = { pi, ctx, anchor: process.env.REX_BLOCK, running: false };
 				tui.invalidate();
 				tui.requestRender();
@@ -208,6 +209,8 @@ export default function (pi: ExtensionAPI): void {
 		}, { overlay: true });
 	});
 	pi.on("session_shutdown", () => {
-		if (state.runtime?.pi === pi) state.runtime = undefined;
+		state.runtime = undefined;
+		uninstall?.();
+		uninstall = undefined;
 	});
 }
