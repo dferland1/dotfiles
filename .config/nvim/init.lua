@@ -349,6 +349,20 @@ wk.add({
 require('neo-tree').setup({
 	filesystem = {
 		filtered_items = { visible = true },
+		window = {
+			mappings = {
+				['h'] = 'close_node',
+				['l'] = {
+					function(state)
+						local node = state.tree:get_node()
+						if node and node.type == 'directory' and not node:is_expanded() then
+							state.commands.toggle_node(state)
+						end
+					end,
+					desc = 'Expand folder',
+				},
+			},
+		},
 	},
 })
 
