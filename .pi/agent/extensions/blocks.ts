@@ -136,10 +136,10 @@ function installButtons(markdown: CodeMarkdown, state: Patch): void {
 			wrapTextWithAnsi(line.startsWith(indent) ? line.slice(indent.length) : line, width - 2 * pad.length)
 				.map((row) => pad + row),
 		);
-		const shaded = ["", header, ...body, ...toolbar, ""].map((line) =>
+		const shaded = ["", ...body, ""].map((line) =>
 			theme.bg("userMessageBg", line + " ".repeat(Math.max(0, width - visibleWidth(line)))),
 		);
-		return [...shaded, ...lines.slice(end + 1)];
+		return [header, ...shaded, ...toolbar, ...lines.slice(end + 1)];
 	};
 
 	markdown.render = function (width) {

@@ -51,8 +51,8 @@ code blocks. The icons need a Nerd Font:
 -  **Run in Pi** stages a native `!` command without replacing a draft.
   Review it and press Enter to run it in the current session.
 -  **Run in Rex** opens the script for review. Press Enter to run it
-  or Escape to cancel. It opens a split to the right in the same working directory and keeps
-  the output visible after exit.
+  or Escape to cancel. It opens a split to the right in the same working
+  directory and keeps the output visible after exit.
 
 Only `bash`, `sh`, `fish`, and `zsh` blocks offer run icons. **Run in Rex**
 appears only inside Rex. The extension wraps Pi 1.12's internal Markdown
